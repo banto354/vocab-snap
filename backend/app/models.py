@@ -43,6 +43,3 @@ class Meaning(Base):
     example: Mapped[str | None]
 
     sort_order: Mapped[int]
- 
-    # 登録日時（AC-13で新しい順ソートに使う）。DB側で現在時刻を自動セット
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
