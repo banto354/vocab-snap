@@ -1,7 +1,7 @@
 """DB接続の土台。エンジン・セッション・モデル基底クラスを定義する。
 モデル定義(models.py)とDIで使うセッション供給関数は、この土台の上に乗る。"""
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import settings
@@ -14,6 +14,14 @@ engine = create_engine(
     settings.database_url,
     connect_args={"check_same_thread": False},  # SQLite + マルチスレッド用
 )
+
+
+# SQLite は外部キー制約がデフォルトで無効なため、接続ごとに明示的に有効化する。
+@event.listens_for(engine, "connect")
+def _enable_sqlite_foreign_keys(dbapi_connection, connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.close()
 
 # セッションファクトリ: 呼ぶたびに新しい Session を生み出す「工場」。
 # autocommit/autoflush=False で、いつDBへ書くかを明示的に制御する（暗黙の書き込みを防ぐ）
