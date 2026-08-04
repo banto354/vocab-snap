@@ -1,16 +1,15 @@
 """FastAPIアプリケーションのエントリポイント。
 ルータの組み立てと、起動時設定をここに集約する。"""
 
-import os
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.config import settings
 
 from app.api import health
 
-# CORS許可オリジン。環境変数が無ければ開発用デフォルトにフォールバックする
-# カンマ区切りで複数指定可（例: "http://localhost:3000,https://example.com"）
-ALLOW_ORIGINS = os.getenv("CORS_ALLOW_ORIGINS", "http://localhost:3000").split(",")
+# 設定は config.py の settings に集約済み。ここではカンマ区切りをリストへ割るだけ
+# （文字列→リストの変換は利用側の責務。settings 側は素の文字列を保持する）
+ALLOW_ORIGINS = settings.cors_allow_origins.split(",")
 
 
 
@@ -18,7 +17,7 @@ ALLOW_ORIGINS = os.getenv("CORS_ALLOW_ORIGINS", "http://localhost:3000").split("
 app = FastAPI(
     title="vocab-snap API",
     version="0.1.0",
-    description="Backend API for vocab-snap (パシャ単): image-to-vocabulary registration app",
+    description="Backend API for vocab-snap (パッタン): image-to-vocabulary registration app",
 )
 
 # ブラウザ直fetch方式（ADR T03）のためCORSを許可。最小権限で開始し、T08でPOST等を追加する
