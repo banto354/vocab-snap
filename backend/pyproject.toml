@@ -1,7 +1,7 @@
 [project]
 name = "vocab-snap-backend"
 version = "0.1.0"
-description = "Backend for vocab-snap (パシャ単) - 画像から英単語をワンタップ登録する単語帳アプリ"
+description = "Backend for vocab-snap (パッタン) - 画像から英単語をワンタップ登録する単語帳アプリ"
 requires-python = ">=3.11"
 dependencies = [
     "alembic>=1.18.5",
